@@ -337,7 +337,7 @@ func downscalePatch(replicas int32) []byte {
 func discoverPlaceholderSettings(clientset *kubernetes.Clientset) (string, string, string) {
 	serviceName := "silta-cluster-placeholder-upscaler"
 	serviceNamespace := "silta-cluster"
-	proxyImage := "wunderio/silta-downscaler:v1-proxy"
+	proxyImage := "wunderio/silta-downscaler:v2-proxy"
 
 	cronjob_list, err := clientset.BatchV1().CronJobs("").List(context.TODO(), v1.ListOptions{})
 	if err != nil {
